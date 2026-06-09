@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sehar Nawaz — Project Manager</title>
+<meta name="description" content="Experienced Project Manager skilled in planning, executing, and delivering projects efficiently while aligning business goals with measurable results."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:#080808;
+  color:#e2ddd6;
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::selection{background:rgba(139,92,246,.35);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#0d0d0d}
+::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#3a3a3a}
+
+/* ─── CUSTOM PROPERTIES ────────────────────────────────────── */
+:root{
+  --bg:       #080808;
+  --bg1:      #0e0e0e;
+  --bg2:      #131313;
+  --bg3:      #191919;
+  --border:   #1e1e1e;
+  --border2:  #282828;
+  --border3:  #333;
+  --text1:    #f0ece4;
+  --text2:    #9a9490;
+  --text3:    #555;
+  --violet:   #8b5cf6;
+  --violet2:  #a78bfa;
+  --violet3:  #c4b5fd;
+  --glow:     rgba(139,92,246,.12);
+  --glow2:    rgba(139,92,246,.06);
+}
+
+/* ─── NOISE TEXTURE ─────────────────────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+
+/* ─── GLOW ORBS ─────────────────────────────────────────────── */
+.orb{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:0;
+  filter:blur(80px);opacity:.35;
+}
+.orb-1{width:500px;height:500px;background:radial-gradient(circle,#8b5cf620,transparent 70%);top:-100px;right:-100px;}
+.orb-2{width:400px;height:400px;background:radial-gradient(circle,#6d28d920,transparent 70%);bottom:10%;left:-100px;}
+
+/* ─── NAV ────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+  background:rgba(8,8,8,.7);
+  backdrop-filter:blur(20px) saturate(1.5);
+  border-bottom:1px solid rgba(255,255,255,.04);
+  transition:background .3s;
+}
+nav.scrolled{background:rgba(8,8,8,.92)}
+.nav-brand{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+}
+.nav-brand-mark{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,var(--violet),#6d28d9);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff;
+  letter-spacing:-.02em;
+}
+.nav-brand-name{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:15px;
+  color:var(--text1);letter-spacing:-.01em;
+}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;}
+.nav-links a{
+  color:var(--text2);text-decoration:none;font-size:13px;font-weight:500;
+  padding:7px 14px;border-radius:8px;letter-spacing:.01em;
+  transition:color .2s,background .2s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text1);background:rgba(255,255,255,.05)}
+.nav-cta{
+  background:var(--violet);color:#fff !important;
+  border-radius:8px !important;
+  transition:background .2s,transform .1s !important;
+}
+.nav-cta:hover{background:#7c3aed !important;transform:translateY(-1px) !important;}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.nav-hamburger span{width:22px;height:1.5px;background:var(--text2);border-radius:2px;transition:.3s;}
+
+/* ─── SOCIAL SIDEBAR ─────────────────────────────────────────── */
+.social-bar{
+  position:fixed;left:2rem;bottom:3rem;z-index:100;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+.social-bar::after{
+  content:'';width:1px;height:60px;background:var(--border2);
+}
+.social-bar a{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text3);text-decoration:none;
+  border:1px solid var(--border);
+  transition:color .2s,border-color .2s,background .2s,transform .2s;
+  font-size:16px;
+}
+.social-bar a:hover{
+  color:var(--violet2);border-color:rgba(139,92,246,.4);
+  background:rgba(139,92,246,.08);transform:translateY(-2px);
+}
+.scroll-indicator{
+  position:fixed;right:2rem;bottom:3rem;z-index:100;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.scroll-indicator::after{content:'';width:1px;height:60px;background:var(--border2);}
+.scroll-text{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text3);writing-mode:vertical-rl;
+}
+
+/* ─── HERO ───────────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 420px;
+  align-items:center;gap:4rem;
+  padding:100px 5rem 4rem 6rem;
+  position:relative;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(139,92,246,.08);
+  border:1px solid rgba(139,92,246,.2);
+  border-radius:100px;padding:6px 16px;
+  font-size:11.5px;font-weight:600;color:var(--violet3);
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.75rem;
+}
+.badge-dot{
+  width:7px;height:7px;border-radius:50%;background:#4ade80;
+  box-shadow:0 0 8px rgba(74,222,128,.6);
+  animation:pulse-green 2s ease-in-out infinite;
+}
+@keyframes pulse-green{
+  0%,100%{box-shadow:0 0 6px rgba(74,222,128,.6)}
+  50%{box-shadow:0 0 16px rgba(74,222,128,.9)}
+}
+.hero-greeting{font-size:16px;color:var(--text2);margin-bottom:.4rem;font-weight:400;}
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,5.5vw,4.8rem);
+  font-weight:800;line-height:1.0;letter-spacing:-.035em;
+  color:var(--text1);margin-bottom:.6rem;
+}
+.hero-name .accent{
+  display:block;
+  background:linear-gradient(135deg,var(--violet) 0%,var(--violet3) 60%,#e879f9 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-role{
+  font-size:1.1rem;font-weight:400;color:var(--text2);
+  margin-bottom:1.75rem;letter-spacing:.01em;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-role::before{content:'—';color:var(--violet);font-weight:300;}
+.hero-bio{
+  font-size:15px;line-height:1.85;color:var(--text2);
+  max-width:540px;margin-bottom:2.5rem;
+  border-left:2px solid rgba(139,92,246,.25);
+  padding-left:1.25rem;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:3.5rem;}
+.btn-v{
+  display:inline-flex;align-items:center;gap:8px;
+  text-decoration:none;font-family:'Inter',sans-serif;
+  font-size:13.5px;font-weight:600;padding:12px 26px;
+  border-radius:10px;cursor:pointer;border:none;
+  letter-spacing:.02em;transition:all .2s;
+}
+.btn-v.solid{
+  background:linear-gradient(135deg,var(--violet),#6d28d9);
+  color:#fff;
+  box-shadow:0 0 24px rgba(139,92,246,.25);
+}
+.btn-v.solid:hover{
+  box-shadow:0 0 36px rgba(139,92,246,.4);
+  transform:translateY(-2px);
+}
+.btn-v.ghost{
+  background:transparent;color:var(--text2);
+  border:1px solid var(--border2);
+}
+.btn-v.ghost:hover{border-color:rgba(139,92,246,.45);color:var(--violet3);background:rgba(139,92,246,.06)}
+.hero-stats{
+  display:flex;gap:3rem;
+  border-top:1px solid var(--border);padding-top:2.5rem;
+}
+.stat{}
+.stat-val{
+  font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;
+  color:var(--text1);letter-spacing:-.03em;line-height:1;
+}
+.stat-val sup{font-size:1.2rem;color:var(--violet);vertical-align:super;}
+.stat-lbl{font-size:11.5px;color:var(--text3);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-top:5px;}
+
+/* HERO RIGHT — Avatar card */
+.hero-card{
+  position:relative;
+  background:linear-gradient(160deg,var(--bg2),var(--bg3));
+  border:1px solid var(--border2);
+  border-radius:24px;
+  padding:2.5rem;
+  overflow:hidden;
+}
+.hero-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.15),transparent 70%);
+}
+.hero-card-avatar{
+  width:100%;aspect-ratio:1;border-radius:16px;
+  background:linear-gradient(160deg,var(--bg3),#1a1025);
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:90px;color:rgba(139,92,246,.25);
+  margin-bottom:1.5rem;position:relative;overflow:hidden;
+}
+.hero-card-avatar::after{
+  content:'SN';
+  position:absolute;
+  font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;
+  color:rgba(139,92,246,.12);letter-spacing:-.05em;
+}
+.hero-card-name{
+  font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;
+  color:var(--text1);margin-bottom:3px;
+}
+.hero-card-role{font-size:12px;color:var(--text2);margin-bottom:1.25rem;}
+.hero-card-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  font-size:11px;font-weight:500;
+  background:rgba(139,92,246,.1);color:var(--violet3);
+  border:1px solid rgba(139,92,246,.2);
+  padding:4px 10px;border-radius:100px;
+  letter-spacing:.03em;
+}
+.hero-card-status{
+  display:flex;align-items:center;gap:8px;
+  margin-top:1.25rem;padding-top:1.25rem;
+  border-top:1px solid var(--border);
+  font-size:12px;color:var(--text2);
+}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.5);}
+
+/* ─── SECTION SHELL ──────────────────────────────────────────── */
+.section{
+  padding:6rem 5rem 6rem 6rem;
+  position:relative;z-index:1;
+}
+.section-head{margin-bottom:3.5rem;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--violet);
+  margin-bottom:1rem;
+}
+.eyebrow i{font-size:14px;}
+.section-h2{
+  font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);
+  font-weight:800;letter-spacing:-.03em;color:var(--text1);
+  margin-bottom:.6rem;line-height:1.1;
+}
+.section-lead{
+  font-size:15px;color:var(--text2);line-height:1.75;max-width:520px;
+}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+
+/* ─── ABOUT ──────────────────────────────────────────────────── */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;
+}
+.about-text p{font-size:15px;color:var(--text2);line-height:1.85;margin-bottom:1.25rem;}
+.about-highlights{display:flex;flex-direction:column;gap:14px;}
+.highlight-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:1.25rem;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;transition:border-color .2s,background .2s;
+}
+.highlight-item:hover{border-color:rgba(139,92,246,.25);background:var(--bg3);}
+.highlight-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--violet2);font-size:18px;
+}
+.highlight-label{font-size:13px;font-weight:600;color:var(--text1);margin-bottom:2px;}
+.highlight-val{font-size:12.5px;color:var(--text2);}
+
+/* ─── SERVICES ───────────────────────────────────────────────── */
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);border-radius:16px;overflow:hidden;
+}
+.service-card{
+  background:var(--bg1);padding:2rem 1.75rem;
+  display:flex;flex-direction:column;gap:12px;
+  position:relative;overflow:hidden;
+  transition:background .25s;cursor:default;
+}
+.service-card::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.06),transparent 70%);
+  transition:opacity .3s;opacity:0;
+}
+.service-card:hover{background:var(--bg2);}
+.service-card:hover::before{opacity:1;}
+.service-num{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  color:var(--border3);letter-spacing:.1em;
+}
+.service-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--violet2);font-size:20px;
+  transition:background .2s,border-color .2s;
+}
+.service-card:hover .service-icon{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.35);}
+.service-name{font-size:14.5px;font-weight:600;color:var(--text1);}
+.service-desc{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* ─── SKILLS ─────────────────────────────────────────────────── */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.skills-left p{font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:2rem;}
+.skills-grid{display:flex;flex-direction:column;gap:20px;}
+.skill-item{}
+.skill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.skill-name{font-size:13.5px;font-weight:600;color:var(--text1);}
+.skill-meta{display:flex;align-items:center;gap:8px;}
+.skill-cat-badge{
+  font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  background:rgba(139,92,246,.1);color:var(--violet);
+  border:1px solid rgba(139,92,246,.18);
+  padding:2px 8px;border-radius:100px;
+}
+.skill-pct{font-size:12px;color:var(--text3);font-weight:500;}
+.skill-track{
+  height:4px;background:var(--border2);border-radius:100px;
+  overflow:hidden;position:relative;
+}
+.skill-fill{
+  height:100%;border-radius:100px;width:0;
+  background:linear-gradient(90deg,var(--violet),var(--violet3));
+  transition:width 1.2s cubic-bezier(.25,.46,.45,.94);
+  position:relative;
+}
+.skill-fill::after{
+  content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:8px;height:8px;border-radius:50%;background:var(--violet3);
+  box-shadow:0 0 10px var(--violet);
+}
+.tools-grid{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:2rem;
+}
+.tool-pill{
+  font-size:12px;font-weight:500;color:var(--text2);
+  border:1px solid var(--border2);
+  padding:6px 14px;border-radius:100px;
+  transition:border-color .2s,color .2s,background .2s;cursor:default;
+}
+.tool-pill:hover{border-color:rgba(139,92,246,.35);color:var(--violet3);background:rgba(139,92,246,.06)}
+
+/* ─── EXPERIENCE TIMELINE ───────────────────────────────────── */
+.timeline{position:relative;padding-left:2rem;}
+.timeline-track{
+  position:absolute;left:0;top:0;bottom:0;
+  width:1px;
+  background:linear-gradient(to bottom,transparent,var(--border2) 10%,var(--border2) 90%,transparent);
+}
+.timeline-item{
+  position:relative;margin-bottom:3.5rem;padding-left:2.5rem;
+}
+.timeline-item:last-child{margin-bottom:0}
+.tl-node{
+  position:absolute;left:-8px;top:6px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s;
+}
+.tl-node.active{border-color:var(--violet);}
+.tl-node-core{width:6px;height:6px;border-radius:50%;background:var(--border2);transition:.3s;}
+.tl-node.active .tl-node-core{background:var(--violet);box-shadow:0 0 8px var(--violet);}
+.tl-header{margin-bottom:1rem;}
+.tl-period{
+  font-size:11.5px;color:var(--text3);font-weight:500;
+  letter-spacing:.05em;margin-bottom:6px;
+  display:flex;align-items:center;gap:10px;
+}
+.tl-badge-active{
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(74,222,128,.1);color:#4ade80;
+  border:1px solid rgba(74,222,128,.25);
+  padding:2px 10px;border-radius:100px;
+}
+.tl-role{
+  font-family:'Syne',sans-serif;
+  font-size:1.2rem;font-weight:700;color:var(--text1);
+  margin-bottom:4px;
+}
+.tl-company{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:500;color:var(--violet2);
+  text-decoration:none;
+}
+.tl-company:hover{color:var(--violet3);}
+.tl-body{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:14px;padding:1.5rem;
+  transition:border-color .2s;
+}
+.tl-body:hover{border-color:var(--border2);}
+.tl-desc{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:1.25rem;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tl-tag{
+  font-size:11.5px;font-weight:500;color:var(--text3);
+  border:1px solid var(--border);padding:5px 12px;border-radius:100px;
+  transition:border-color .2s,color .2s;cursor:default;
+}
+.tl-tag:hover{border-color:rgba(139,92,246,.3);color:var(--violet3);}
+
+/* ─── CONTACT / CTA ─────────────────────────────────────────── */
+.cta-wrap{
+  background:linear-gradient(160deg,var(--bg2),var(--bg3));
+  border:1px solid var(--border);border-radius:24px;
+  padding:4rem;text-align:center;position:relative;overflow:hidden;
+}
+.cta-wrap::before{
+  content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.08),transparent 70%);
+  pointer-events:none;
+}
+.cta-eyebrow{justify-content:center;margin-bottom:1.25rem;}
+.cta-h2{
+  font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:800;letter-spacing:-.03em;color:var(--text1);
+  margin-bottom:.75rem;line-height:1.1;
+}
+.cta-lead{font-size:15px;color:var(--text2);line-height:1.75;max-width:480px;margin:0 auto 2.5rem;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;}
+.cta-divider{height:1px;background:var(--border);margin-bottom:2.5rem;}
+.contact-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.contact-card{
+  display:flex;align-items:center;gap:12px;
+  padding:1.25rem;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;text-align:left;
+  transition:border-color .2s,background .2s;
+  text-decoration:none;
+}
+.contact-card:hover{border-color:rgba(139,92,246,.3);background:var(--bg2);}
+.contact-icon{
+  width:40px;height:40px;flex-shrink:0;border-radius:10px;
+  background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.18);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--violet2);font-size:18px;
+}
+.contact-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:2px;}
+.contact-val{font-size:13px;font-weight:500;color:var(--text1);word-break:break-all;}
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+footer{
+  background:var(--bg1);border-top:1px solid var(--border);
+  padding:2.5rem 5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1.5rem;
+}
+.footer-brand{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+}
+.footer-copy{font-size:12.5px;color:var(--text3);}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:12.5px;color:var(--text3);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--violet3);}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────────── */
+.fade-up{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.fade-up.in{opacity:1;transform:translateY(0);}
+.fade-up.d1{transition-delay:.1s}
+.fade-up.d2{transition-delay:.2s}
+.fade-up.d3{transition-delay:.3s}
+.fade-up.d4{transition-delay:.4s}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr;gap:2.5rem;padding:100px 2.5rem 4rem;}
+  .hero-right{display:none;}
+  .section{padding:4rem 2.5rem;}
+  .about-grid{grid-template-columns:1fr;}
+  .skills-layout{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .social-bar,.scroll-indicator{display:none;}
+  footer{padding:2rem 2.5rem;}
+  nav{padding:0 1.5rem;}
+  .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+}
+@media(max-width:640px){
+  .services-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.5rem;}
+  .stat-val{font-size:1.8rem;}
+  .cta-wrap{padding:2.5rem 1.5rem;}
+  .contact-grid{grid-template-columns:1fr;}
+}
+
+/* ─── PROGRESS BAR ───────────────────────────────────────────── */
+.reading-bar{
+  position:fixed;top:0;left:0;height:2px;
+  background:linear-gradient(90deg,var(--violet),var(--violet3));
+  z-index:2000;width:0;transition:width .1s;
+}
+
+/* ─── MOBILE NAV ─────────────────────────────────────────────── */
+.mobile-nav{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(8,8,8,.97);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.mobile-nav.open{opacity:1;pointer-events:all;}
+.mobile-nav a{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  color:var(--text2);text-decoration:none;
+  letter-spacing:-.02em;transition:color .2s;padding:.25rem 0;
+}
+.mobile-nav a:hover{color:var(--text1);}
+.mobile-nav-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  font-size:24px;color:var(--text2);cursor:pointer;
+  background:none;border:none;padding:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="reading-bar" id="readingBar"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()"><i class="ti ti-x"></i></button>
+  <a href="#hero" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#skills" onclick="closeMobileNav()">Skills</a>
+  <a href="#experience" onclick="closeMobileNav()">Experience</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-brand">
+    <div class="nav-brand-mark">SN</div>
+    <span class="nav-brand-name">Sehar Nawaz</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="nav-hamburger" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- SOCIAL SIDEBAR -->
+<div class="social-bar">
+  <a href="https://www.linkedin.com/in/seharnawaz/" target="_blank" title="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+  <a href="mailto:seharnawazofficial01@gmail.com" title="Email"><i class="ti ti-mail"></i></a>
+  <a href="tel:03451237941" title="Phone"><i class="ti ti-phone"></i></a>
+</div>
+
+<div class="scroll-indicator">
+  <span class="scroll-text">scroll</span>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge fade-up"><span class="badge-dot"></span>Available for Projects</div>
+    <p class="hero-greeting fade-up d1">Hello, I'm</p>
+    <h1 class="hero-name fade-up d1">
+      Sehar
+      <span class="accent">Nawaz</span>
+    </h1>
+    <p class="hero-role fade-up d2">Project Manager &amp; Software Engineering Student</p>
+    <p class="hero-bio fade-up d2">
+      Experienced in planning, executing, and delivering projects efficiently while aligning business goals with measurable results. I lead teams, manage stakeholders, and drive outcomes — with a passion for both management and technology.
+    </p>
+    <div class="hero-actions fade-up d3">
+      <a href="#contact" class="btn-v solid"><i class="ti ti-message-circle"></i>Let's Talk</a>
+      <a href="#experience" class="btn-v ghost"><i class="ti ti-briefcase"></i>View Experience</a>
+      <a href="https://www.linkedin.com/in/seharnawaz/" target="_blank" class="btn-v ghost"><i class="ti ti-brand-linkedin"></i>LinkedIn</a>
+    </div>
+    <div class="hero-stats fade-up d4">
+      <div class="stat">
+        <div class="stat-val">3<sup>+</sup></div>
+        <div class="stat-lbl">Months Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">6<sup>+</sup></div>
+        <div class="stat-lbl">Services</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">4<sup>+</sup></div>
+        <div class="stat-lbl">Core Strengths</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right fade-up d2">
+    <div class="hero-card">
+      <div class="hero-card-avatar">
+        <i class="ti ti-user" aria-hidden="true"></i>
+      </div>
+      <div class="hero-card-name">Sehar Nawaz</div>
+      <div class="hero-card-role">Project Manager · Lahore, Pakistan</div>
+      <div class="hero-card-chips">
+        <span class="chip">Planning</span>
+        <span class="chip">Execution</span>
+        <span class="chip">Leadership</span>
+        <span class="chip">Strategy</span>
+      </div>
+      <div class="hero-card-status">
+        <span class="status-dot"></span>
+        <span>Open to opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ── ABOUT ── -->
+<section class="section fade-up" id="about">
+  <div class="section-head">
+    <p class="eyebrow"><i class="ti ti-user-circle"></i>Who I Am</p>
+    <h2 class="section-h2">About Me</h2>
+    <p class="section-lead">A project manager with a passion for technology and people — delivering results that matter.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I am a Software Engineering student and Project Manager with a passion for planning, coordination, and delivering successful projects. I enjoy working with teams, solving problems, and ensuring goals are achieved efficiently.</p>
+      <p>My strengths include communication, leadership, stakeholder management, and continuous learning. I am committed to growing my technical and management skills while creating meaningful impact through effective project execution.</p>
+      <p>Currently working at Binnovate Global Solutions, I lead project implementations from inception to delivery — keeping teams aligned, timelines on track, and clients informed at every step.</p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="ti ti-map-pin"></i></div>
+        <div>
+          <div class="highlight-label">Location</div>
+          <div class="highlight-val">Lahore, Pakistan</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="ti ti-mail"></i></div>
+        <div>
+          <div class="highlight-label">Email</div>
+          <div class="highlight-val">seharnawazofficial01@gmail.com</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="ti ti-phone"></i></div>
+        <div>
+          <div class="highlight-label">Phone</div>
+          <div class="highlight-val">03451237941</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="ti ti-brand-linkedin"></i></div>
+        <div>
+          <div class="highlight-label">LinkedIn</div>
+          <div class="highlight-val">linkedin.com/in/seharnawaz</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon"><i class="ti ti-school"></i></div>
+        <div>
+          <div class="highlight-label">Education</div>
+          <div class="highlight-val">Software Engineering Student</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ── SERVICES ── -->
+<section class="section fade-up" id="services">
+  <div class="section-head">
+    <p class="eyebrow"><i class="ti ti-grid-dots"></i>What I Offer</p>
+    <h2 class="section-h2">Services</h2>
+    <p class="section-lead">Professional services I deliver — from software coordination to strategic project oversight.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <div class="service-icon"><i class="ti ti-code"></i></div>
+      <div class="service-name">Custom Software Development</div>
+      <div class="service-desc">Coordinating end-to-end software builds aligned with business requirements and technical teams.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <div class="service-icon"><i class="ti ti-world"></i></div>
+      <div class="service-name">Web Development</div>
+      <div class="service-desc">Overseeing development of modern, responsive web applications from planning to launch.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <div class="service-icon"><i class="ti ti-layout-dashboard"></i></div>
+      <div class="service-name">Web Design</div>
+      <div class="service-desc">Collaborating with designers to deliver user-centred UI/UX that meets project goals.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <div class="service-icon"><i class="ti ti-vector"></i></div>
+      <div class="service-name">Graphic Design</div>
+      <div class="service-desc">Managing visual identity and branding projects for businesses and digital products.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <div class="service-icon"><i class="ti ti-chart-bar"></i></div>
+      <div class="service-name">Marketing Strategy</div>
+      <div class="service-desc">Planning and executing data-driven marketing strategies to grow reach and engagement.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <div class="service-icon"><i class="ti ti-users"></i></div>
+      <div class="service-name">Teamwork &amp; Leadership</div>
+      <div class="service-desc">Leading cross-functional teams with clear communication, stakeholder alignment, and focus on outcomes.</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ── SKILLS ── -->
+<section class="section fade-up" id="skills">
+  <div class="section-head">
+    <p class="eyebrow"><i class="ti ti-sparkles"></i>Expertise</p>
+    <h2 class="section-h2">Skills &amp; Strengths</h2>
+    <p class="section-lead">Core competencies that drive my project delivery and team leadership.</p>
+  </div>
+  <div class="skills-layout">
+    <div class="skills-left">
+      <p>I bring a blend of management expertise and technical awareness — giving me the ability to bridge the gap between business stakeholders and development teams. My skills have been sharpened through real project delivery at Binnovate Global Solutions.</p>
+      <div class="tools-grid">
+        <span class="tool-pill">MS Project</span>
+        <span class="tool-pill">Jira</span>
+        <span class="tool-pill">Trello</span>
+        <span class="tool-pill">Slack</span>
+        <span class="tool-pill">Notion</span>
+        <span class="tool-pill">Figma</span>
+        <span class="tool-pill">Google Workspace</span>
+        <span class="tool-pill">Agile / Scrum</span>
+        <span class="tool-pill">Kanban</span>
+        <span class="tool-pill">Risk Management</span>
+      </div>
+    </div>
+    <div class="skills-grid" id="skillsGrid">
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name">Project Management</span>
+          <div class="skill-meta"><span class="skill-cat-badge">Management</span><span class="skill-pct">95%</span></div>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name">Communication &amp; Leadership</span>
+          <div class="skill-meta"><span class="skill-cat-badge">Soft Skill</span><span class="skill-pct">92%</span></div>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name">Stakeholder Management</span>
+          <div class="skill-meta"><span class="skill-cat-badge">Leadership</span><span class="skill-pct">90%</span></div>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name">Project Implementation</span>
+          <div class="skill-meta"><span class="skill-cat-badge">Execution</span><span class="skill-pct">88%</span></div>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name">Problem Solving</span>
+          <div class="skill-meta"><span class="skill-cat-badge">Analytical</span><span class="skill-pct">87%</span></div>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="87%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name">Software Development (Awareness)</span>
+          <div class="skill-meta"><span class="skill-cat-badge">Technical</span><span class="skill-pct">78%</span></div>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="78%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ── EXPERIENCE ── -->
+<section class="section fade-up" id="experience">
+  <div class="section-head">
+    <p class="eyebrow"><i class="ti ti-timeline"></i>Career</p>
+    <h2 class="section-h2">Work Experience</h2>
+    <p class="section-lead">My professional journey and the impact I've made along the way.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-track"></div>
+    <div class="timeline-item">
+      <div class="tl-node active"><div class="tl-node-core"></div></div>
+      <div class="tl-header">
+        <div class="tl-period">Apr 2026 – Present <span class="tl-badge-active">Currently Active</span></div>
+        <div class="tl-role">Project Manager</div>
+        <a class="tl-company" href="https://www.linkedin.com/in/seharnawaz/" target="_blank">
+          <i class="ti ti-building"></i>Binnovate Global Solutions · Self-employed
+        </a>
+      </div>
+      <div class="tl-body">
+        <p class="tl-desc">Leading end-to-end project delivery across custom software and web development engagements. Responsible for coordinating stakeholders, managing project scope, and ensuring cross-functional teams are aligned to meet business objectives efficiently. Key focus areas include project implementation planning, risk management, status reporting, and quality delivery.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">Project Management</span>
+          <span class="tl-tag">Software Development</span>
+          <span class="tl-tag">Stakeholder Management</span>
+          <span class="tl-tag">Project Implementation</span>
+          <span class="tl-tag">Team Coordination</span>
+          <span class="tl-tag">Agile</span>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-node"><div class="tl-node-core"></div></div>
+      <div class="tl-header">
+        <div class="tl-period">Ongoing</div>
+        <div class="tl-role">Software Engineering Student</div>
+        <span class="tl-company"><i class="ti ti-school"></i>University · Lahore, Pakistan</span>
+      </div>
+      <div class="tl-body">
+        <p class="tl-desc">Building a strong technical foundation in software engineering principles — complementing project management expertise and enabling stronger collaboration with development teams. Studying system design, software architecture, and development methodologies alongside active project management work.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">Software Engineering</span>
+          <span class="tl-tag">System Design</span>
+          <span class="tl-tag">Technical Knowledge</span>
+          <span class="tl-tag">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ── CONTACT CTA ── -->
+<section class="section fade-up" id="contact">
+  <div class="cta-wrap">
+    <p class="eyebrow cta-eyebrow"><i class="ti ti-send"></i>Get In Touch</p>
+    <h2 class="cta-h2">Ready to Start a Project?</h2>
+    <p class="cta-lead">I'm always open to discussing new projects, opportunities, and collaborations. Let's turn your ideas into reality together.</p>
+    <div class="cta-btns">
+      <a href="mailto:seharnawazofficial01@gmail.com" class="btn-v solid"><i class="ti ti-mail"></i>Send an Email</a>
+      <a href="https://www.linkedin.com/in/seharnawaz/" target="_blank" class="btn-v ghost"><i class="ti ti-brand-linkedin"></i>Connect on LinkedIn</a>
+    </div>
+    <div class="cta-divider"></div>
+    <div class="contact-grid">
+      <a href="tel:03451237941" class="contact-card">
+        <div class="contact-icon"><i class="ti ti-phone"></i></div>
+        <div>
+          <div class="contact-lbl">Phone</div>
+          <div class="contact-val">03451237941</div>
+        </div>
+      </a>
+      <a href="mailto:seharnawazofficial01@gmail.com" class="contact-card">
+        <div class="contact-icon"><i class="ti ti-mail"></i></div>
+        <div>
+          <div class="contact-lbl">Email</div>
+          <div class="contact-val">seharnawazofficial01@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/seharnawaz/" target="_blank" class="contact-card">
+        <div class="contact-icon"><i class="ti ti-brand-linkedin"></i></div>
+        <div>
+          <div class="contact-lbl">LinkedIn</div>
+          <div class="contact-val">linkedin.com/in/seharnawaz</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <a href="#hero" class="footer-brand">
+    <div class="nav-brand-mark" style="width:30px;height:30px;font-size:12px;">SN</div>
+    <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--text2);">Sehar Nawaz</span>
+  </a>
+  <span class="footer-copy">© 2026 Sehar Nawaz. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.linkedin.com/in/seharnawaz/" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+// Reading progress bar
+const bar = document.getElementById('readingBar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+  bar.style.width = pct + '%';
+});
+
+// Nav scroll effect
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Active nav link
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAs.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => observer.observe(s));
+
+// Fade-up on scroll
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); fadeObs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => fadeObs.observe(el));
+
+// Skill bars
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-fill').forEach(b => { b.style.width = b.dataset.width; });
+      skillObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+const sg = document.getElementById('skillsGrid');
+if (sg) skillObs.observe(sg);
+
+// Mobile nav
+function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+</script>
+</body>
+</html>
